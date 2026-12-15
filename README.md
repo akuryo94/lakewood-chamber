@@ -1,12 +1,13 @@
-# Sitio web – New Lakewood Chamber of Commerce
+# Sitio web – The Lakewood Chamber (nombre legal: Lakewood Chamber of Commerce)
 
 Sitio estático (HTML + CSS + JS). No necesita servidor ni base de datos.
 
 ## Estructura
 ```
 index.html          Portada
-membership.html     Membresía y cuotas
+membership.html     Membresía y cuotas (propuestas, pendientes de la Junta)
 events.html         Eventos
+discover.html       Descubre Lakewood (lugares reales)
 directory.html      Directorio de miembros (con búsqueda)
 transparency.html   Junta directiva y documentos públicos
 contact.html        Contacto
@@ -18,8 +19,10 @@ docs/               PDFs de actas, Form 990, balances
 
 ## Editar contenido
 Abrir `data/site-data.js`:
-- Cuotas: arreglo `tiers`
-- Eventos: arreglo `events` (fecha AAAA-MM-DD; los pasados se ocultan solos)
+- Nombre: `name` (marca) y `legalName` (nombre legal)
+- Cuotas: arreglo `tiers` y aviso `tiersNote`
+- Descubre Lakewood: arreglo `discover` (`featured: true` lo muestra en la portada)
+- Eventos: arreglo `events` (fecha AAAA-MM-DD; los pasados se ocultan solos; `tentative: true` muestra la etiqueta Tentative)
 - Miembros: arreglo `members` (borrar los de ejemplo)
 - Junta: arreglo `board`
 - Documentos: subir el PDF a `docs/` y agregarlo en `documents`
@@ -35,4 +38,6 @@ Doble clic en `index.html`. Funciona sin servidor.
 - [ ] Correo real en `email`
 - [ ] Nombre del voluntario en `volunteerCredit`
 - [ ] Nombres de la junta
-- [ ] Confirmar tabla de cuotas oficial
+- [ ] Aprobación de la Junta para las cuotas propuestas ($50/$100/$200/$300/$500)
+- [ ] Confirmar fechas de los eventos tentativos
+- [ ] Dominio real (el correo info@lakewoodchamber.org es un marcador)
