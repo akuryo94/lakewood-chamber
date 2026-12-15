@@ -10,6 +10,7 @@
     ["index.html", "Home", "home"],
     ["membership.html", "Membership", "membership"],
     ["events.html", "Events", "events"],
+    ["discover.html", "Discover", "discover"],
     ["directory.html", "Directory", "directory"],
     ["transparency.html", "Transparency", "transparency"],
     ["contact.html", "Contact", "contact"]
@@ -57,7 +58,8 @@
           <ul>${nav.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>
         </div>
         <div class="credit">
-          <p>&copy; ${new Date().getFullYear()} ${esc(S.name)}. A California nonprofit mutual benefit corporation.</p>
+          <p>&copy; ${new Date().getFullYear()} ${esc(S.name)}. Legal name: ${esc(S.legalName)}, a California nonprofit mutual benefit corporation.</p>
+          <p>${esc(S.disclaimer)}</p>
           <p>Platform Architecture &amp; Technical Maintenance Provided on a Volunteer Basis by ${esc(S.volunteerCredit)}</p>
         </div>
       </div>`;
@@ -85,7 +87,7 @@
       <li class="event">
         <div class="event-date"><span class="m">${months[e.d.getMonth()]}</span><span class="d">${e.d.getDate()}</span></div>
         <div>
-          <h3>${esc(e.title)}</h3>
+          <h3>${esc(e.title)}${e.tentative ? ' <span class="tag">Tentative</span>' : ""}</h3>
           <p class="meta">${e.d.toLocaleDateString("en-US", { weekday: "long" })}, ${esc(e.time)} &mdash; ${esc(e.place)}</p>
           <p>${esc(e.description)}</p>
           ${e.link ? `<a href="${esc(e.link)}">Register for this event</a>` : ""}
@@ -105,8 +107,34 @@
             <td>${esc(t.size)}</td>
             <td class="price">${money(t.price)}<small>about ${money(Math.round(t.price / 12))} a month</small></td>
           </tr>`).join("")}</tbody>
-      </table></div>`;
+      </table></div>
+      ${S.tiersNote ? `<div class="notice" style="margin-top:1.5rem"><p style="margin:0">${esc(S.tiersNote)}</p></div>` : ""}`;
   }
+
+  /* ---------- Discover Lakewood ---------- */
+  const card = (d) => `
+    <li class="place">
+      <h3>${esc(d.name)}</h3>
+      <p>${esc(d.blurb)}</p>
+      ${(d.details || []).map((x) => `<p class="place-detail">${esc(x)}</p>`).join("")}
+      ${d.link ? `<p><a href="${esc(d.link.url)}" rel="noopener">${esc(d.link.label)}</a></p>` : ""}
+    </li>`;
+
+  const discoverEl = document.getElementById("discover");
+  if (discoverEl) {
+    const groups = [...new Set(S.discover.map((d) => d.group))];
+    discoverEl.innerHTML = groups.map((g) => `
+      <section class="discover-group">
+        <h2>${esc(g)}</h2>
+        <ul class="place-list">${S.discover.filter((d) => d.group === g).map(card).join("")}</ul>
+      </section>`).join("");
+  }
+  const teaserEl = document.getElementById("discover-teaser");
+  if (teaserEl) {
+    teaserEl.innerHTML = `<ul class="place-list">${S.discover.filter((d) => d.featured).map(card).join("")}</ul>`;
+  }
+  document.querySelectorAll("[data-discover-intro]").forEach((el) => (el.textContent = S.discoverIntro));
+  document.querySelectorAll("[data-discover-disclaimer]").forEach((el) => (el.textContent = S.discoverDisclaimer));
 
   /* ---------- Directory ---------- */
   const dirEl = document.getElementById("directory");
